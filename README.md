@@ -51,3 +51,11 @@ data kept, the backup is used read-only and can be restored).
 - Code map: `WBD_Mod.cs` (registrations, hooks), `SmdRoster.cs` (roster, per-map data), `SmdGameData.cs` (per-save data),
   `Library/` + `Lib/` (library store and the Verse-free file layer), `UI/` (library pages, window, welcome card part), `Suites/`
   (in-game suites, compiled only with `JB_TESTS`).
+
+<!-- github-only:start · shown on GitHub only; the release tools strip this block from the Workshop package -->
+## Support
+
+[![Like the mods? Feed the modder.](https://mods.jberger.de/kofi.png)](https://ko-fi.com/jbmods)
+
+The mods are free and stay free. The tip jar is optional: [ko-fi.com/jbmods](https://ko-fi.com/jbmods). Missing a feature or a whole mod? [Commissions are open](https://ko-fi.com/jbmods/commissions), and whatever gets built is released for everyone.
+<!-- github-only:end -->
