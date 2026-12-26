@@ -33,6 +33,9 @@ namespace BetterWorkbenchDefaults
         {
             Draws.TryGetValue(id, out int n);
             Draws[id] = n + 1;
+#if JB_TESTS
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+#endif
             try { draw(); }
             catch (Exception e)
             {
@@ -40,8 +43,19 @@ namespace BetterWorkbenchDefaults
                 Reset();
                 throw;
             }
-            finally { Reset(); }
+            finally
+            {
+                Reset();
+#if JB_TESTS
+                DrawMs.TryGetValue(id, out var list);
+                if (list == null) DrawMs[id] = list = new List<double>();
+                list.Add(sw.Elapsed.TotalMilliseconds);
+#endif
+            }
         }
+#if JB_TESTS
+        public static readonly Dictionary<string, List<double>> DrawMs = new Dictionary<string, List<double>>();
+#endif
 
         public static void Reset()
         {

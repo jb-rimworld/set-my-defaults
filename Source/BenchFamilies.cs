@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Xml.Linq;
+using BetterWorkbenchDefaults.Lib;
 using Verse;
 
 namespace BetterWorkbenchDefaults
@@ -75,15 +77,34 @@ namespace BetterWorkbenchDefaults
             var keyDef = DefDatabase<ThingDef>.GetNamedSilentFail(key);
             if (keyDef != null)
                 return Score(def, keyDef);
-            // The relative's mod is off: compare the recipe names stored in its default preset.
-            var stored = DefaultBillsDatabase.GetStored(key)?.DefaultPreset;
-            var names = stored?.config?.Element("bills")?.Elements("li")
-                .Select(li => (string)li.Element("recipe"))
-                .Where(n => !string.IsNullOrEmpty(n)).Distinct().ToList();
-            if (names == null || names.Count == 0 || def.AllRecipes == null || def.AllRecipes.Count == 0)
+            // The relative's mod is off: compare the recipe names stored in its default preset. This is asked for every
+            // building def and every such key, so buildings without recipes leave first and the stored XML is read once.
+            var mine = def.AllRecipes;
+            if (mine == null || mine.Count == 0)
                 return 0f;
-            var mine = new HashSet<string>(def.AllRecipes.Select(r => r.defName));
-            return (float)names.Count(mine.Contains) / names.Count;
+            var names = StoredRecipeNames(DefaultBillsDatabase.GetStored(key)?.DefaultPreset);
+            if (names == null || names.Count == 0)
+                return 0f;
+            var seen = new HashSet<string>();
+            int shared = 0;
+            foreach (var r in mine)
+                if (seen.Add(r.defName) && names.Contains(r.defName))
+                    shared++;
+            return (float)shared / names.Count;
+        }
+
+        // Stored presets are never edited in place (the library is changed on a clone), so the object is the cache key.
+        private static readonly ConditionalWeakTable<StoredPreset, HashSet<string>> _storedRecipes =
+            new ConditionalWeakTable<StoredPreset, HashSet<string>>();
+
+        private static HashSet<string> StoredRecipeNames(StoredPreset preset)
+        {
+            if (preset == null)
+                return null;
+            return _storedRecipes.GetValue(preset, p => new HashSet<string>(
+                (p.config?.Element("bills")?.Elements("li") ?? Enumerable.Empty<XElement>())
+                    .Select(li => (string)li.Element("recipe"))
+                    .Where(n => !string.IsNullOrEmpty(n))));
         }
 
         /// <summary>
