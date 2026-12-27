@@ -41,8 +41,8 @@ namespace BetterWorkbenchDefaults.Suites
         static float Reference(ThingDef def, string key)
         {
             var names = DefaultBillsDatabase.GetStored(key).DefaultPreset.config.Element("bills").Elements("li")
-                .Select(li => (string)li.Element("recipe")).Distinct().ToList();
-            if (def.AllRecipes == null || def.AllRecipes.Count == 0) return 0f;
+                .Select(li => (string)li.Element("recipe")).Where(n => !string.IsNullOrEmpty(n)).Distinct().ToList();
+            if (names.Count == 0 || def.AllRecipes == null || def.AllRecipes.Count == 0) return 0f;
             var mine = new HashSet<string>(def.AllRecipes.Select(r => r.defName));
             return (float)names.Count(mine.Contains) / names.Count;
         }

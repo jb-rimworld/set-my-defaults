@@ -1,7 +1,7 @@
 {
   "prefix": "SMD",
   "mod": "Set my Defaults",
-  "modVersion": "2.0.0",
+  "modVersion": "2.0.1",
   "frameworkVersion": "1.0.0",
   "apiLevel": 1,
   "keyed": {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Set my Defaults – Bills, Shelves, Zones, Policies, Colonists</name>
-  <modVersion>2.0.0</modVersion>
+  <modVersion>2.0.1</modVersion>
   <author>juliusberger00</author>
   <packageId>juliusberger.workbenchbilldefaults</packageId>
   <description>Set something up once, save it as a default, and it is applied from then on: bills on new workbenches, filters on new shelves and stockpiles, plants on new growing zones and hydroponics, schedule, work and policies on new colonists, your policies and colony settings in new games. Optional: more than 15 bills per workbench.

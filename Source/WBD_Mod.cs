@@ -37,7 +37,7 @@ namespace BetterWorkbenchDefaults
             Name = "Set my Defaults",
             ShortId = "SMD",
             KeyPrefix = "SMD",
-            Version = "2.0.0",
+            Version = "2.0.1",
             PerSave = true,
             WorkshopId = "3737034968",
             Url = "https://github.com/jb-rimworld/set-my-defaults",

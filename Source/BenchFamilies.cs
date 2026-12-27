@@ -85,11 +85,15 @@ namespace BetterWorkbenchDefaults
             var names = StoredRecipeNames(DefaultBillsDatabase.GetStored(key)?.DefaultPreset);
             if (names == null || names.Count == 0)
                 return 0f;
-            var seen = new HashSet<string>();
+            // most pairs share nothing: allocate the duplicate guard only on the first hit
+            HashSet<string> seen = null;
             int shared = 0;
             foreach (var r in mine)
-                if (seen.Add(r.defName) && names.Contains(r.defName))
-                    shared++;
+            {
+                var rn = r.defName;
+                if (names.Contains(rn) && (seen ?? (seen = new HashSet<string>())).Add(rn) && ++shared == names.Count)
+                    break;
+            }
             return (float)shared / names.Count;
         }
 

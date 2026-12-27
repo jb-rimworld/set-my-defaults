@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1 (2026-12-27)
+- Faster library and building defaults when saved presets belong to workbenches from mods that are not loaded: the stored recipe names are read once instead of once per building type. Your presets of missing mods are still kept. Thanks to 릴리1987 for the report.
+
 ## 2.0.0 (2026-11-25)
 - The Defaults button opens your library in game: every saved preset with preview, rename, delete and the default marked, plus a note when a preset needs a mod you are not running.
 - Profiles: save your whole setup under a name ("Tribal start") and apply it later; applying one asks first when it would replace presets of the same name, and your previous versions are kept as a profile "Before …".
